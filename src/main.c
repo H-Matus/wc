@@ -22,6 +22,23 @@ int main(int argc, char *argv[]) {
       }
 
       fclose(pfile);
+    } else if (0 == strcmp(argv[1], "-l")) {
+      FILE *pfile = fopen(argv[2], "r");
+      int counter = 0;
+
+      while (1) {
+        if (feof(pfile)) {
+          counter++;
+          fclose(pfile);
+          break;
+        }
+
+        if ('\n' == fgetc(pfile)) {
+          counter++;
+        }
+      }
+
+      printf("\t%d\t%s\n", counter - 1, argv[2]);
     }
   }
 
